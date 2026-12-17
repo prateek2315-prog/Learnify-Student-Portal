@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learnify Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232453ff%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27bold%27%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <section id="login">
+    <div class="lhero">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <h1>Learn every subject.<br>Land your dream job.</h1>
+      <p>Semester-wise subjects for all branches, lecture videos for each one, and a placement guide showing what top companies look for.</p>
+      <div class="chips"><span>6 branches</span><span>8 semesters</span><span>200+ subjects</span><span>16 companies</span></div>
+    </div>
+
+    <form class="lform" id="lf">
+      <h2>Student login</h2>
+      <p class="mute small server-note" id="srvNote">Demo login: any details work.</p>
+      <label>Full name<input id="fName" required autocomplete="name" placeholder="e.g. Owais S D"></label>
+      <div class="row2">
+        <label>Roll number<input id="fRoll" required placeholder="01FE25BEC029"></label>
+        <label>Semester<select id="fSem"></select></label>
+      </div>
+      <label>Branch<select id="fBranch"></select></label>
+      <label>Password<input type="password" required autocomplete="current-password"></label>
+      <button class="btn">Log in →</button>
+    </form>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div id="app">
+    <nav>
+      <div class="wrap">
+        <div class="logo">Learn<b>ify</b></div>
+        <div class="tabs" id="tabs">
+          <a href="#home">Dashboard</a>
+          <a href="#courses">Courses</a>
+          <a href="#enroll">Enroll</a>
+          <a href="#placements">Placements</a>
+        </div>
+        <div class="who">
+          <div class="av" id="av"></div>
+          <button class="btn ghost" id="out">Log out</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <main class="wrap view" id="v-home">
+      <div class="hero">
+        <div>
+          <p class="hero-sub" id="hSub"></p>
+          <h2 id="hHi"></h2>
+          <p class="hero-msg" id="hMsg"></p>
+          <div class="hero-actions">
+            <a class="btn sun" href="#courses">Continue learning</a>
+            <a class="btn glass" href="#placements">See placements</a>
+          </div>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" stroke="#ffffff33"/>
+            <circle id="arc" cx="60" cy="60" r="50" stroke="var(--sun)" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+          </svg>
+          <div class="pct"><div><span id="pct">0%</span><small>of enrolled subjects done</small></div></div>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <h3 class="next-title">Up next in your semester</h3>
+      <div class="next" id="next"></div>
+    </main>
+
+    <!-- Courses -->
+    <main class="wrap view" id="v-courses">
+      <h2>Courses by branch &amp; semester</h2>
+      <p class="mute intro">Pick a branch and semester. Every subject has lecture links: NPTEL, quick revision and full courses on YouTube.</p>
+      <div class="bar" id="brs"></div>
+      <div class="sems" id="sems"></div>
+      <div class="semhd">
+        <div><h3 id="semT"></h3><span class="mute small" id="semS"></span></div>
+        <div class="pbar"><i id="semP"></i></div>
+      </div>
+      <div class="subs" id="subs"></div>
+    </main>
+
+    <!-- Enrollment -->
+    <main class="wrap view" id="v-enroll">
+      <h2>Course enrollment</h2>
+      <p class="mute intro" id="eSub"></p>
+      <div class="egrid" id="eSems"></div>
+      <h3 class="addon-title">Add-on courses for placements</h3>
+      <p class="mute small addon-note">These short programmes cover the skills recruiters ask for most.</p>
+      <div class="egrid" id="eAdd"></div>
+    </main>
+
+    <!-- Placements -->
+    <main class="wrap view" id="v-placements">
+      <div class="phero">
+        <div>
+          <h2>Placements: what recruiters want</h2>
+          <p>DSA, SQL and aptitude come up again and again. Tap a skill to see which companies ask for it.</p>
+          <p class="small">Skill lists are typical expectations for campus hiring. Always check the company's current job post.</p>
+        </div>
+        <div class="dem" id="dem"></div>
+      </div>
+      <div class="pctl">
+        <input id="q" placeholder="Search a company or skill, e.g. Java" aria-label="Search companies or skills">
+        <div class="bar" id="types"></div>
+      </div>
+      <p class="mute small" id="pcount"></p>
+      <div class="cos" id="cos"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

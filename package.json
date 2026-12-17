@@ -1,0 +1,13 @@
+{
+  "name": "learnify-student-portal",
+  "version": "1.1.0",
+  "description": "Learnify — student learning and placement preparation portal (Node.js + MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.0.0"
+  },
+  "license": "MIT"
+}
